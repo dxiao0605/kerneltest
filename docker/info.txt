@@ -1,1 +1,23 @@
+To advise the correct steps for BRS and DSC, please share the output of the following commands from both nodes (all are read-only):
+hostname
+iptables -S
+iptables -L -n -v --line-numbers
+iptables -t nat -S
+cat /etc/sysconfig/iptables
+systemctl status iptables firewalld
+docker ps
+docker network ls
+docker network inspect <superset network name>
+cat /etc/docker/daemon.json
+crm resource status
+systemctl status docker
+curl -kv --max-time 5 https://10.76.38.162
+docker exec <container_name> curl -kv --max-time 5 https://10.76.38.162
+On BRS, please also share docker-compose.yml from the incubator-superset directory.
+Please also confirm:
+1.	Which application or container needs to connect to VANS (10.76.38.162)?
+2.	Is the connection failing now (timeout or refused), or has it not been tested yet?
+3.	Is this rule a FET security requirement, or is it to fix a connection issue?
+Regards,
+Ary
 
